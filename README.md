@@ -26,6 +26,10 @@ A compact multi-model strategy for coding tasks that may involve news, domain kn
 2. 再看 `docs/strategy.zh-CN.md`。
 3. 记住顺序：**GPT 定方向 → 补事实 → GLM5.2 写代码 → DeepSeek 审核 → 最终融合**。
 
+## License / 协议
+This project is licensed under the MIT License.  
+本项目采用 MIT 开源协议。
+
 ## Files
 - `docs/strategy.zh-CN.md`
 - `docs/strategy.en-US.md`
