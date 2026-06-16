@@ -1,0 +1,11 @@
+﻿env.local.ps1
+*.local.ps1
+.env
+*.key
+*.pem
+*.p12
+__pycache__/
+*.pyc
+.codex-private/
+glm-cache/
+metrics/
