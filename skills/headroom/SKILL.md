@@ -17,9 +17,9 @@ Use this skill at most once near the start of a conversation, when the user asks
 
 ## Required Checks
 
-1. Run `C:\Users\XGN\.headroom\headroom-status.ps1`.
-2. If it reports Headroom is not enabled or has no listener, run `C:\Users\XGN\.headroom\start-headroom.ps1`, then run the status script again.
-3. Confirm whether `C:\Users\XGN\.codex\config.toml` routes the active OpenAI-compatible provider through `http://127.0.0.1:8787/v1` or directly to `https://greatwalllink.top/v1`.
+1. Run `C:\Users\QuanLan?\.headroom\headroom-status.ps1`.
+2. If it reports Headroom is not enabled or has no listener, run `C:\Users\QuanLan?\.headroom\start-headroom.ps1`, then run the status script again.
+3. Confirm whether `C:\Users\QuanLan?\.codex\config.toml` routes the active OpenAI-compatible provider through `http://127.0.0.1:8787/v1` or directly to `https://greatwalllink.top/v1`.
 4. Report the latest available savings numbers from the status script:
    - original tokens
    - optimized tokens
@@ -30,16 +30,16 @@ Use this skill at most once near the start of a conversation, when the user asks
 
 Use this section when the user asks to fix Headroom, Codex gets stuck in the thinking step, or logs show repeated Headroom warnings.
 
-1. First read `C:\Users\XGN\.codex\config.toml`.
+1. First read `C:\Users\QuanLan?\.codex\config.toml`.
    - If the active provider `base_url` is direct `https://greatwalllink.top/v1`, it is safe for the current Codex turn to stop/restart Headroom.
    - If the active provider `base_url` is `http://127.0.0.1:8787/v1`, do not kill the current listener first. Repair a separate environment or prepare a replacement process, then switch only after a health check passes.
 2. Check the current listener:
    - `Invoke-WebRequest http://127.0.0.1:8787/livez -UseBasicParsing -TimeoutSec 5`
    - `Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'headroom|8787' }`
 3. Inspect only the recent log tail unless deeper debugging is required:
-   - `Get-Content C:\Users\XGN\.headroom\logs\proxy.log -Tail 120`
+   - `Get-Content C:\Users\QuanLan?\.headroom\logs\proxy.log -Tail 120`
 4. If logs show `No module named 'headroom._core'`, do not assume this alone is fatal. The startup script intentionally sets `HEADROOM_REQUIRE_RUST_CORE=false`, allowing Python-only degraded mode.
-5. If logs show requests going to `https://api.openai.com/v1` with `401`, verify startup uses `--openai-api-url https://greatwalllink.top/v1` and that the process was started by `C:\Users\XGN\.headroom\start-headroom.ps1`.
+5. If logs show requests going to `https://api.openai.com/v1` with `401`, verify startup uses `--openai-api-url https://greatwalllink.top/v1` and that the process was started by `C:\Users\QuanLan?\.headroom\start-headroom.ps1`.
 6. Avoid `pip install --upgrade headroom-ai` as a first repair step on Windows. Newer source distributions may try to compile Rust with maturin and fail if MSVC/Rust prerequisites are incomplete. Prefer restoring the known working `headroom-ai==0.20.15` first, then consider upgrades only after preserving a rollback path.
 7. After any restart, validate:
    - `/livez` returns HTTP 200.
@@ -51,8 +51,8 @@ Use this section when the user asks to fix Headroom, Codex gets stuck in the thi
 - The upstream OpenAI-compatible API target is `https://greatwalllink.top/v1`.
 - The local Headroom proxy listens on `http://127.0.0.1:8787`.
 - The startup script sets `HEADROOM_REQUIRE_RUST_CORE=false` so Headroom may run in Python-only degraded mode if the optional Rust extension is unavailable.
-- Use `C:\Users\XGN\.local\bin\headroom.cmd perf --hours 24` for a fuller report.
-- Use `C:\Users\XGN\.headroom\logs\proxy.log` only when debugging startup or routing failures.
+- Use `C:\Users\QuanLan?\.local\bin\headroom.cmd perf --hours 24` for a fuller report.
+- Use `C:\Users\QuanLan?\.headroom\logs\proxy.log` only when debugging startup or routing failures.
 
 Keep reports concise. Mention that new Codex Desktop sessions may need a restart/reload before config changes take effect.
 
@@ -60,6 +60,6 @@ Keep reports concise. Mention that new Codex Desktop sessions may need a restart
 
 Headroom is good for token optimization, but on the current OpenAI-compatible relay path it may sanitize Responses tools and drop Codex Desktop-only tools such as `codex_app`, Browser, `web_search`, tool search, or Node REPL helpers.
 
-When the user asks to manage/inspect other Codex threads, run Browser validation, or coordinate automations, first check `C:\Users\XGN\.headroom\logs\proxy.log` for `Responses relay tool sanitizer` warnings. If warnings show dropped desktop tools, do not keep retrying the same control-plane task through Headroom; explain the limitation and recommend either a native tool-enabled Codex route or a temporary non-Headroom route for control-plane work.
+When the user asks to manage/inspect other Codex threads, run Browser validation, or coordinate automations, first check `C:\Users\QuanLan?\.headroom\logs\proxy.log` for `Responses relay tool sanitizer` warnings. If warnings show dropped desktop tools, do not keep retrying the same control-plane task through Headroom; explain the limitation and recommend either a native tool-enabled Codex route or a temporary non-Headroom route for control-plane work.
 
 Safe default: use Headroom for long coding context; avoid relying on it for desktop-control tasks until tool passthrough is confirmed.

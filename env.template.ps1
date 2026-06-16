@@ -1,4 +1,4 @@
-﻿# XGN Multi-Model Coding OS environment template
+﻿# QuanLan? Multi-Model Coding OS environment template
 # Copy this file to env.local.ps1, fill your own keys, then run:
 #   .\env.local.ps1
 # Never commit env.local.ps1.

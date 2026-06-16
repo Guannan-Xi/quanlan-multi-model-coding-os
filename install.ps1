@@ -23,5 +23,5 @@ except Exception:
 PY
 }
 
-Write-Host "Installed XGN Multi-Model Coding OS into $CodexHome"
+Write-Host "Installed QuanLan? Multi-Model Coding OS into $CodexHome"
 Write-Host "Next: copy env.template.ps1 to env.local.ps1, fill keys, run it, then run .\VERIFY.ps1"

@@ -1,32 +1,43 @@
-﻿# Strategy Brief
+﻿# QuanLan® Strategy Brief / 冠岚策略简介
 
-## The sharp version
+## English
 
-XGN Multi-Model Coding OS is a cost-performance architecture for Codex: it prevents your most expensive model from wasting attention on low-value generation, while preventing cheaper models from making decisions they are not qualified to make.
+QuanLan® Multi-Model Coding OS is a practical architecture for high-leverage AI engineering. It does not try to make every model do everything. It assigns authority carefully:
 
-## Roles
+- GPT-5.5/Codex owns judgment, execution, verification, and final acceptance.
+- Headroom compresses token-heavy routes.
+- GLM produces bounded code, tests, and diffs.
+- Gemini contributes domain and world knowledge.
+- Grok retrieves live evidence and sources.
+- DeepSeek improves Chinese expression and audits reasoning.
 
-- GPT-5.5/Codex: judgment, execution, verification.
-- Headroom: token compression for model calls.
-- GLM: bounded code/test/diff production.
-- Gemini: domain and world knowledge.
-- Grok: live evidence and sources.
-- DeepSeek: Chinese polish and logic review.
+The central idea is simple:
 
-## Design principle
+> Spend premium reasoning only where judgment matters. Push bounded production work to cheaper models. Verify everything locally.
 
-> Expensive models decide. Cheap models draft. Search models cite. Polish models clarify. Codex verifies.
-
-## Success metric
+Success metric:
 
 ```text
-verified useful slices per GPT-5.5 high-value call
+verified useful slices per expensive model call
 ```
 
-## Anti-goals
+## 中文
 
-- Maximizing raw model calls.
-- Letting workers own architecture.
-- Copying full conversations into every model.
-- Trusting search without sources.
-- Accepting code without local verification.
+QuanLan® Multi-Model Coding OS 是一套面向高杠杆 AI 工程的策略架构。它不是“多模型堆料”，而是对模型权力进行精确分配：
+
+- GPT-5.5/Codex 负责判断、执行、验证和最终验收。
+- Headroom 负责压缩高 token 路由。
+- GLM 负责边界明确的代码、测试和 diff 产出。
+- Gemini 负责领域知识和世界知识补充。
+- Grok 负责实时证据和来源检索。
+- DeepSeek 负责中文表达润色和逻辑审查。
+
+核心思想：
+
+> 昂贵推理只花在真正需要判断的地方；低成本模型负责边界明确的产出；所有结果由 Codex 本地验证。
+
+成功指标：
+
+```text
+每一次昂贵模型调用，带来多少已经验证的有效进展
+```

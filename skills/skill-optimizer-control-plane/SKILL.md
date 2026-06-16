@@ -1,6 +1,6 @@
 ---
 name: skill-optimizer-control-plane
-description: Use when running XGN's skill optimizer, heartbeat monitor, cross-thread notification, thread inspection, automation management, Browser/control-plane validation, or sending instructions to other Codex conversations. Ensures these control-plane tasks run through a direct non-Headroom route because Headroom may drop Codex Desktop-only tools.
+description: Use when running QuanLan?'s skill optimizer, heartbeat monitor, cross-thread notification, thread inspection, automation management, Browser/control-plane validation, or sending instructions to other Codex conversations. Ensures these control-plane tasks run through a direct non-Headroom route because Headroom may drop Codex Desktop-only tools.
 ---
 
 # Skill Optimizer Control Plane
@@ -11,7 +11,7 @@ Use this skill for skill-library optimization, heartbeat inspections, cross-thre
 
 This is a control-plane task. It should run outside the default Headroom route.
 
-Default XGN route policy:
+Default QuanLan? route policy:
 
 ```text
 Ordinary coding / large context / project implementation: Headroom route
@@ -21,9 +21,9 @@ Skill optimizer / thread monitor / send_message_to_thread / Browser / automation
 Use the route switch helper:
 
 ```text
-python C:\Users\XGN\.codex\scripts\codex-route-switch.py direct
-python C:\Users\XGN\.codex\scripts\codex-route-switch.py headroom
-python C:\Users\XGN\.codex\scripts\codex-route-switch.py status
+python C:\Users\QuanLan?\.codex\scripts\codex-route-switch.py direct
+python C:\Users\QuanLan?\.codex\scripts\codex-route-switch.py headroom
+python C:\Users\QuanLan?\.codex\scripts\codex-route-switch.py status
 ```
 
 After switching routes, open a fresh Codex thread or restart/reload Codex Desktop so tool availability and provider routing refresh.
@@ -50,7 +50,7 @@ The 30-minute skill optimizer heartbeat should be run from a direct-route contro
 When control-plane work is finished, switch the global default back to Headroom for ordinary project work:
 
 ```text
-python C:\Users\XGN\.codex\scripts\codex-route-switch.py headroom
+python C:\Users\QuanLan?\.codex\scripts\codex-route-switch.py headroom
 ```
 
 Keep Headroom running for coding contexts; do not kill it just because the control-plane route bypasses it.

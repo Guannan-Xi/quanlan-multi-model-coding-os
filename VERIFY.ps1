@@ -2,7 +2,7 @@
 $ScriptDir = Join-Path $HOME ".codex\scripts"
 
 Write-Host "== Skills =="
-foreach($s in 'xgn-multi-model-coding-os','gpt55-headroom-glm-workforce','resource-budget-manager','skill-optimizer-control-plane'){
+foreach($s in 'quanlan-multi-model-coding-os','gpt55-headroom-glm-workforce','resource-budget-manager','skill-optimizer-control-plane'){
   $p = Join-Path $HOME ".codex\skills\$s\SKILL.md"
   if(Test-Path $p){ Write-Host "OK  $s" } else { Write-Host "MISS $s" }
 }
@@ -20,3 +20,4 @@ python (Join-Path $ScriptDir "model-consultant.py") --role search --template | S
 python (Join-Path $ScriptDir "model-consultant.py") --role polish --template | Select-Object -First 4
 
 Write-Host "`nVerification complete. For live API tests, create a small prompt and run the helper commands in README.md."
+

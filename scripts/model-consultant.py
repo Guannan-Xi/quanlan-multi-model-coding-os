@@ -150,7 +150,7 @@ Return compact JSON:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Knowledge/search consultant helper for XGN multi-model routing.")
+    parser = argparse.ArgumentParser(description="Knowledge/search consultant helper for QuanLan? multi-model routing.")
     parser.add_argument("--role", choices=sorted(ROLE_CONFIG), required=True)
     parser.add_argument("--prompt", help="Prompt markdown file. If omitted, stdin is used.")
     parser.add_argument("--model", help="Override model id.")

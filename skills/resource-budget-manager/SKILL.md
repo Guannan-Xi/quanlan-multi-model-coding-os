@@ -1,6 +1,6 @@
 ---
 name: resource-budget-manager
-description: Always-on resource and API bandwidth governor for XGN coding work. Trigger for programming tasks, multi-worker GLM/consultant orchestration, Headroom usage, Browser validation, stuck-turn recovery, large-project auto-slicing, or when Codex/GLM/Python/Node/PowerShell processes may overload the machine. Prevents freezes by dynamically limiting workers, enforcing timeouts, compressing worker results, and switching to safe-stop when resource or tool-route risk is detected.
+description: Always-on resource and API bandwidth governor for QuanLan? coding work. Trigger for programming tasks, multi-worker GLM/consultant orchestration, Headroom usage, Browser validation, stuck-turn recovery, large-project auto-slicing, or when Codex/GLM/Python/Node/PowerShell processes may overload the machine. Prevents freezes by dynamically limiting workers, enforcing timeouts, compressing worker results, and switching to safe-stop when resource or tool-route risk is detected.
 ---
 
 # Resource Budget Manager
@@ -20,7 +20,7 @@ Code/data channel: long code reading, implementation, log summarization, local t
 Control-plane channel: Codex thread tools, Browser/in-app validation, automations, web/tool search, desktop coordination. Must verify tool availability and avoid routes that drop desktop tools.
 ```
 
-Known XGN failure mode: Headroom/OpenAI-compatible relay can log `Responses relay tool sanitizer` and drop Codex Desktop-only tools such as `codex_app`, Browser, web/tool search, Node REPL, or patch helpers. If this is observed, do not keep attempting control-plane actions through that route.
+Known QuanLan? failure mode: Headroom/OpenAI-compatible relay can log `Responses relay tool sanitizer` and drop Codex Desktop-only tools such as `codex_app`, Browser, web/tool search, Node REPL, or patch helpers. If this is observed, do not keep attempting control-plane actions through that route.
 
 ## Preflight resource check
 
@@ -146,7 +146,7 @@ CODEX_BACKLOG.md
 
 `CODEX_STATUS.json` should include project, mode, current target, current slice, allowed files, last verification, next action, and stop conditions.
 
-## XGN route policy
+## QuanLan? route policy
 
 Global default should remain Headroom for ordinary coding conversations so large contexts save tokens.
 
@@ -155,9 +155,9 @@ Control-plane/skill-optimizer tasks should use the direct bypass route in a fres
 Use:
 
 ```text
-python C:\Users\XGN\.codex\scripts\codex-route-switch.py direct
-python C:\Users\XGN\.codex\scripts\codex-route-switch.py headroom
-python C:\Users\XGN\.codex\scripts\codex-route-switch.py status
+python C:\Users\QuanLan?\.codex\scripts\codex-route-switch.py direct
+python C:\Users\QuanLan?\.codex\scripts\codex-route-switch.py headroom
+python C:\Users\QuanLan?\.codex\scripts\codex-route-switch.py status
 ```
 
 Do not switch the global route to direct and leave it there after control-plane work. Return to Headroom when done unless the user explicitly asks otherwise.

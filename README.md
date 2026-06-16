@@ -1,214 +1,107 @@
-﻿# XGN Multi-Model Coding OS
+﻿# QuanLan® Multi-Model Coding OS
 
-> **Stop spending your best model on boilerplate.**
+> **让最强模型负责判断，让低成本模型负责产出，让每一次调用都被压缩、度量、审查。**
 >
-> XGN Multi-Model Coding OS is a Codex strategy pack that turns one expensive coding assistant into a small, disciplined model organization: GPT-5.5 thinks and verifies; Headroom compresses context; GLM writes bounded code modules; Gemini supplies domain knowledge; Grok checks live evidence; DeepSeek polishes Chinese and audits logic.
+> **Let the strongest model judge, let cheaper models produce, and make every call compressed, measured, and verified.**
 
-## The one-sentence pitch
+QuanLan® Multi-Model Coding OS is a Codex strategy pack for building a disciplined AI engineering organization inside your local workflow. It is not a model zoo. It is a routing system: every model has a job, every job has a boundary, and Codex keeps final responsibility.
 
-**Use the strongest model for judgment, cheaper models for bounded work, and Headroom for every token-heavy hop.**
+QuanLan® Multi-Model Coding OS 是一套面向 Codex 的多模型工程策略包。它不是简单罗列多个模型，而是把模型组织成一支“有分工、有预算、有审查”的 AI 工程队：高性能模型做架构和验收，低成本模型做局部产出，搜索模型提供证据，润色模型处理表达和逻辑，所有长上下文调用默认经过 Headroom 压缩。
 
-This pack is for teams who want high-performance AI coding without letting cost, context bloat, or model hallucination run the show.
+---
 
-## What problem does it solve?
+## Why it is powerful / 它强在哪里
 
-Most AI coding workflows waste money in three ways:
+### 1. It turns model choice into an operating system
 
-1. **Expensive models write repetitive code** they do not need to write.
-2. **Cheap models are given too much authority** and start making architecture decisions.
-3. **Context grows until every turn becomes expensive, slow, and fragile.**
-
-XGN Multi-Model Coding OS cuts through that:
+Most AI workflows ask one model to do everything. QuanLan® does the opposite:
 
 ```text
-GPT-5.5 / Codex = architect, executor, verifier, final judge
-Headroom        = universal token-saving compression gateway
-GLM             = low-cost bounded code/test/diff workforce
-Gemini          = world/domain knowledge consultant
-Grok            = real-time search and evidence retriever
+Codex / GPT-5.5 = architect, executor, verifier, final judge
+Headroom        = universal token compression gateway
+GLM             = bounded code/test/diff workforce
+Gemini          = domain and world-knowledge consultant
+Grok            = real-time evidence and source retriever
 DeepSeek        = Chinese polish and logic-review consultant
 ```
 
-The goal is not “more model calls”. The goal is:
+大多数 AI 编程工作流的问题是：一个模型又要想架构、又要写样板、又要查资料、又要润色表达。QuanLan® 把这些工作拆开：**判断归判断，生成归生成，证据归证据，表达归表达。**
+
+### 2. It protects the expensive model from low-value work
+
+GPT-5.5/Codex does not waste premium reasoning on boilerplate. It plans, slices, reviews, tests, and accepts. GLM handles bounded module drafts and repetitive code packets.
+
+GPT-5.5/Codex 不再被低价值重复劳动消耗。它负责架构、切片、审查、测试和最终决策；GLM 负责小模块、测试样板、局部 diff 和机械性代码生成。
+
+### 3. It prevents cheap models from taking over architecture
+
+Low-cost models are powerful when boxed in. Dangerous when unbounded. QuanLan® gives them compact task packets, strict output modes, cache, metrics, and no direct file authority.
+
+低成本模型不是不能用，而是不能无限授权。QuanLan® 给它们明确边界：只吃小任务包，只返回代码/diff/JSON，不直接改文件，不拥有架构权。
+
+### 4. It makes token cost visible and controllable
+
+Headroom is the default route for token-heavy model calls. Worker scripts record latency, cache hits, estimated tokens, model choice, and status.
+
+Headroom 默认作为所有重上下文调用的压缩网关；worker 脚本会记录延迟、缓存命中、估算 token、模型选择和执行状态。你优化的不是感觉，而是数据。
+
+### 5. It optimizes for verified throughput
+
+The target metric is not “more agents”. It is:
 
 ```text
-more verified useful changes per expensive GPT-5.5 call
+verified useful slices per expensive model call
 ```
 
-## Why this is different
+目标不是多开模型、堆并发，而是：**每一次昂贵模型调用，换来更多已经验证的有效进展。**
 
-### 1. Strong model stays in charge
+---
 
-GPT-5.5/Codex owns:
-
-- repository reading
-- architecture
-- shell commands and tests
-- integration
-- final acceptance
-- user-facing decisions
-
-External models produce bounded inputs. They do not get the steering wheel.
-
-### 2. Every worker has a job description
-
-GLM does not research. Gemini does not write production patches. Grok does not make final decisions. DeepSeek does not touch files.
-
-That separation is the whole point: each model is used where its cost/performance ratio is strongest.
-
-### 3. Headroom is the default compression layer
-
-All helpers default to:
-
-```text
-http://127.0.0.1:8787/v1
-```
-
-So ordinary GPT, GLM, Gemini, Grok, and DeepSeek calls can route through Headroom when your local Headroom proxy is running.
-
-### 4. It is measurable
-
-The GLM worker records cache hits, latency, prompt/output size estimates, model choice, and status:
-
-```text
-~/.codex/metrics/glm-worker-runs.jsonl
-~/.codex/metrics/model-consultant-runs.jsonl
-```
-
-You can optimize with data instead of vibes.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    U["User goal"] --> C["Codex / GPT-5.5 architect"]
-    C --> H["Headroom token compression"]
-    C --> R{"Route missing capability"}
-    R -->|bounded code/test/diff| G["GLM workforce"]
-    R -->|domain knowledge| GM["Gemini consultant"]
-    R -->|live docs/facts| GR["Grok evidence retriever"]
-    R -->|Chinese polish/logic| DS["DeepSeek reviewer"]
-    G --> C
-    GM --> C
-    GR --> C
-    DS --> C
-    C --> V["Codex verifies: diff, tests, browser, shell"]
-    V --> C
-    C --> O["Integrated result"]
-```
-
-## Included skills
-
-| Skill | Purpose |
-|---|---|
-| `xgn-multi-model-coding-os` | Main multi-model router and strategy brain |
-| `gpt55-headroom-glm-workforce` | GPT-5.5 architect + Headroom + GLM code workforce |
-| `resource-budget-manager` | Limits concurrency, timeouts, worker waves, context bloat |
-| `skill-optimizer-control-plane` | Thread/skill/control-plane route policy |
-| `xgn-coding-operating-system` | Coding slice, handoff, backlog, verification workflow |
-| `headroom` | Headroom usage and repair guidance |
-
-
-## Included scripts
-
-| Script | Purpose |
-|---|---|
-| `glm-module-worker.py` | Direct GLM bounded code worker with cache, metrics, model routing, batch, strict output modes |
-| `model-consultant.py` | Gemini/Grok/DeepSeek consultant helper |
-| `codex-route-switch.py` | Optional Codex base-url route switch helper |
-
-## Install
-
-### 1. Clone or download
+## Installation / 安装
 
 ```powershell
-git clone <YOUR_REPO_URL> xgn-multi-model-coding-os-pack
-cd xgn-multi-model-coding-os-pack
-```
-
-### 2. Install files into Codex
-
-```powershell
+git clone <YOUR_REPO_URL> quanlan-multi-model-coding-os-pack
+cd quanlan-multi-model-coding-os-pack
 .\install.ps1
 ```
 
-### 3. Configure keys
-
-Copy the template:
+Configure keys:
 
 ```powershell
 Copy-Item .\env.template.ps1 .\env.local.ps1
 notepad .\env.local.ps1
-```
-
-Fill in your own keys, then run:
-
-```powershell
 .\env.local.ps1
 ```
 
-Restart Codex Desktop or open a new terminal so environment variables are inherited.
-
-### 4. Verify
+Restart Codex Desktop or open a new terminal, then verify:
 
 ```powershell
 .\VERIFY.ps1
 ```
 
-## Environment variables
+---
 
-All model helpers default to Headroom:
+## Included skills / 内置策略
 
-```text
-*_BASE_URL=http://127.0.0.1:8787/v1
-```
+| Skill | Role |
+|---|---|
+| `quanlan-multi-model-coding-os` | Main multi-model router / 多模型总路由 |
+| `gpt55-headroom-glm-workforce` | GPT-5.5 architect + Headroom + GLM workforce |
+| `quanlan-coding-operating-system` | Coding slices, verification, handoff / 编程切片与验收 |
+| `resource-budget-manager` | Concurrency, timeout, API budget guard / 资源预算管理 |
+| `skill-optimizer-control-plane` | Control-plane/thread routing policy / 控制面策略 |
+| `headroom` | Token compression route guidance / Headroom 压缩路由 |
 
-Required variables:
+---
 
-```text
-GLM_API_KEY
-GLM_MODEL
-GLM_BASE_URL
+## Included helpers / 内置工具
 
-KNOWLEDGE_MODEL_KEY
-KNOWLEDGE_MODEL_ID
-KNOWLEDGE_MODEL_BASE_URL
-
-SEARCH_MODEL_KEY
-SEARCH_MODEL_ID
-SEARCH_MODEL_BASE_URL
-
-POLISH_MODEL_KEY
-POLISH_MODEL_ID
-POLISH_MODEL_BASE_URL
-```
-
-Never commit real keys. Use `env.local.ps1`, which is ignored by git.
-
-## Quick usage
-
-### GLM code worker
+### GLM code workforce
 
 ```powershell
 python $HOME\.codex\scripts\glm-module-worker.py --template
 python $HOME\.codex\scripts\glm-module-worker.py --task task.md --mode code --auto-model --risk low
-```
-
-Strict diff mode:
-
-```powershell
-python $HOME\.codex\scripts\glm-module-worker.py --task task.md --mode diff --auto-model --risk medium
-```
-
-Batch mode:
-
-```powershell
-python $HOME\.codex\scripts\glm-module-worker.py --batch-dir .\.ai\glm-tasks --parallel 2 --mode code --auto-model --risk low
-```
-
-Metrics:
-
-```powershell
+python $HOME\.codex\scripts\glm-module-worker.py --batch-dir .\.ai\glm-tasks --parallel 2 --mode diff --auto-model --risk medium
 python $HOME\.codex\scripts\glm-module-worker.py --metrics-summary
 ```
 
@@ -219,75 +112,71 @@ python $HOME\.codex\scripts\model-consultant.py --role knowledge --template
 python $HOME\.codex\scripts\model-consultant.py --role knowledge --prompt knowledge.md
 ```
 
-### Grok real-time search/evidence
+### Grok real-time evidence retriever
 
 ```powershell
 python $HOME\.codex\scripts\model-consultant.py --role search --template
 python $HOME\.codex\scripts\model-consultant.py --role search --prompt search.md
 ```
 
-### DeepSeek Chinese polish + logic review
+### DeepSeek Chinese polish and logic review
 
 ```powershell
 python $HOME\.codex\scripts\model-consultant.py --role polish --template
 python $HOME\.codex\scripts\model-consultant.py --role polish --prompt polish.md
 ```
 
-## Model routing philosophy
+---
 
-Use this decision ladder:
-
-```text
-1. Local deterministic tools first: rg, tests, logs, AST, project docs.
-2. GPT-5.5/Codex for architecture, integration, verification, final decision.
-3. GLM for bounded code/test/diff packets.
-4. Gemini for world/domain knowledge gaps.
-5. Grok for live facts, docs, errors, source-backed checks.
-6. DeepSeek for Chinese polish and logic review.
-7. Headroom for token-heavy model calls by default.
-```
-
-## GLM risk routing
+## Operating principle / 运行原则
 
 ```text
-mechanical -> glm-4.7
-low        -> glm-5
-medium     -> glm-5.1
-high       -> glm-5.2
+Expensive models decide.
+Cheap models draft.
+Search models cite.
+Polish models clarify.
+Codex verifies.
+Headroom compresses.
 ```
 
-Example:
-
-```powershell
-python $HOME\.codex\scripts\glm-module-worker.py --task task.md --auto-model --risk low --mode code
+```text
+昂贵模型负责判断。
+低成本模型负责草稿。
+搜索模型负责证据。
+润色模型负责表达。
+Codex 负责验证。
+Headroom 负责压缩。
 ```
 
-## When not to use workers
+---
 
-Keep GPT-5.5/Codex in direct control for:
+## Best for / 适合场景
 
-- security/auth/payment/data deletion
-- migrations with data-loss risk
-- unclear architecture
-- broad refactors
-- final acceptance
-- anything where reviewing a worker output costs more than writing it directly
+- Large coding projects with growing context / 长上下文大型编程项目
+- Teams that want cost-aware AI engineering / 想控制 AI 成本的团队
+- Repetitive module/test/diff generation / 重复性模块、测试、diff 生成
+- Domain-heavy products needing external knowledge / 需要领域知识的产品
+- Chinese reports, product documents, and reasoning review / 中文报告、产品文档、逻辑审查
+- Workflows where correctness matters more than raw automation / 重视正确性而不是盲目自动化的流程
 
-## Packaging for a team
+---
 
-This repo is designed to be shared safely:
+## What it refuses to optimize for / 它不追求什么
 
-- no real API keys
-- env template only
-- install script copies skills/scripts into `~/.codex`
-- verify script checks presence and helper templates
-- metrics/cache are local and ignored
+- More model calls for their own sake / 为了调用而调用
+- Letting workers own architecture / 让工人模型掌控架构
+- Accepting code without tests or review / 不经审查验收代码
+- Feeding full conversations into every model / 把完整对话塞给所有模型
+- Treating search answers as truth without sources / 没有来源就相信搜索结果
 
-## Suggested repository description
+---
 
-> A Codex strategy pack for high-leverage multi-model coding: GPT-5.5 as architect, Headroom as token compressor, GLM as code workforce, Gemini as knowledge consultant, Grok as search retriever, and DeepSeek as Chinese logic/polish reviewer.
+## Suggested GitHub description
 
-## License
+**English**
 
-Choose a license before publishing. MIT is a simple default for internal tooling, but confirm with your team.
+> A Codex strategy pack for high-leverage multi-model coding: GPT-5.5 as architect, Headroom as token compressor, GLM as code workforce, Gemini as knowledge consultant, Grok as evidence retriever, and DeepSeek as Chinese logic reviewer.
 
+**中文**
+
+> QuanLan® 多模型编程操作系统：让 GPT-5.5 做架构与验收，Headroom 压缩上下文，GLM 生成小模块，Gemini 补充领域知识，Grok 检索实时证据，DeepSeek 负责中文润色与逻辑审查。

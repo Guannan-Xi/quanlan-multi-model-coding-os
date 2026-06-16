@@ -1,6 +1,6 @@
 ﻿---
 name: gpt55-headroom-glm-workforce
-description: "XGN coding strategy skill: GPT-5.5/Codex is the architect and verifier, Headroom compresses GPT context, and direct GLM acts as a bounded module workforce for low-risk code/test/diff drafts without worker Code. Use for programming tasks where the goal is to maximize verified slices per GPT call."
+description: "QuanLan? coding strategy skill: GPT-5.5/Codex is the architect and verifier, Headroom compresses GPT context, and direct GLM acts as a bounded module workforce for low-risk code/test/diff drafts without worker Code. Use for programming tasks where the goal is to maximize verified slices per GPT call."
 ---
 
 # GPT-5.5 Architect + Headroom Context Saver + GLM Module Workforce
@@ -18,7 +18,7 @@ worker Code      = removed from this strategy
 
 ## Headroom token-saving integration
 
-Default XGN cost-saving route for ordinary coding:
+Default QuanLan? cost-saving route for ordinary coding:
 
 ```text
 Codex Desktop -> Headroom -> GPT-5.5 architect/integrator
@@ -212,7 +212,7 @@ If GLM returns a patch, Codex should prefer applying it through a safe patch too
 Optional helper:
 
 ```powershell
-python C:\Users\XGN\.codex\scripts\glm-module-worker.py --task task.md --model glm-4.5
+python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --task task.md --model glm-4.5
 ```
 
 Environment variables:
@@ -234,15 +234,15 @@ Do not route through worker Code. Use Codex/GPT-5.5 plus Headroom, GLM, Gemini, 
 
 ## Extreme throughput upgrades
 
-The helper `C:\Users\XGN\.codex\scripts\glm-module-worker.py` supports cost/performance controls for squeezing API bandwidth while keeping Codex as the verifier.
+The helper `C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py` supports cost/performance controls for squeezing API bandwidth while keeping Codex as the verifier.
 
 ### Caching
 
 Default: cache enabled.
 
 ```powershell
-python C:\Users\XGN\.codex\scripts\glm-module-worker.py --task task.md
-python C:\Users\XGN\.codex\scripts\glm-module-worker.py --task task.md --no-cache
+python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --task task.md
+python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --task task.md --no-cache
 ```
 
 Cache key includes base URL, model, mode, temperature, max tokens, and task prompt. Use cache for retries, repeated workers, and stuck-turn recovery. Disable cache only when intentionally sampling a new answer.
@@ -250,7 +250,7 @@ Cache key includes base URL, model, mode, temperature, max tokens, and task prom
 Cache path:
 
 ```text
-C:\Users\XGN\.codex\glm-cache
+C:\Users\QuanLan?\.codex\glm-cache
 ```
 
 ### Metrics
@@ -258,13 +258,13 @@ C:\Users\XGN\.codex\glm-cache
 Default: metrics enabled.
 
 ```powershell
-python C:\Users\XGN\.codex\scripts\glm-module-worker.py --metrics-summary
+python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --metrics-summary
 ```
 
 Metrics path:
 
 ```text
-C:\Users\XGN\.codex\metrics\glm-worker-runs.jsonl
+C:\Users\QuanLan?\.codex\metrics\glm-worker-runs.jsonl
 ```
 
 Each row records model, task hash, cache hit, status, seconds, prompt/output chars, and estimated tokens. Use this to optimize for verified slices per hour, not raw worker count.
@@ -307,8 +307,8 @@ Prefer `diff` for file patches, `code` for snippets, and `json` for review/class
 Use batch mode when 2-5 subtasks share the same context or are independent files with similar contracts.
 
 ```powershell
-python C:\Users\XGN\.codex\scripts\glm-module-worker.py --batch-template
-python C:\Users\XGN\.codex\scripts\glm-module-worker.py --batch-dir .\.ai\glm-tasks --parallel 2 --mode diff --auto-model --risk low
+python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --batch-template
+python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --batch-dir .\.ai\glm-tasks --parallel 2 --mode diff --auto-model --risk low
 ```
 
 Rules:

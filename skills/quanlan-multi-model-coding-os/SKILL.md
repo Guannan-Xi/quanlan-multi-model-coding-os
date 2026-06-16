@@ -1,9 +1,9 @@
 ﻿---
-name: xgn-multi-model-coding-os
-description: "XGN multi-model strategy router for coding and research: GPT-5.5/Codex as architect-verifier, Headroom as context saver, GLM as low-cost module workforce, Gemini as knowledge consultant, and Grok as real-time search/evidence retriever. Use for programming, product/domain reasoning, API/doc lookup, and cost-performance orchestration."
+name: quanlan-multi-model-coding-os
+description: "QuanLan? multi-model strategy router for coding and research: GPT-5.5/Codex as architect-verifier, Headroom as context saver, GLM as low-cost module workforce, Gemini as knowledge consultant, and Grok as real-time search/evidence retriever. Use for programming, product/domain reasoning, API/doc lookup, and cost-performance orchestration."
 ---
 
-# XGN Multi-Model Coding OS
+# QuanLan? Multi-Model Coding OS
 
 Core strategy:
 
@@ -53,35 +53,35 @@ Do not ask several models the same broad question. Ask narrow role-specific ques
 GLM code workforce:
 
 ```powershell
-python C:\Users\XGN\.codex\scripts\glm-module-worker.py --task task.md --mode code --auto-model --risk low
+python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --task task.md --mode code --auto-model --risk low
 ```
 
 Gemini knowledge consultant:
 
 ```powershell
-python C:\Users\XGN\.codex\scripts\model-consultant.py --role knowledge --template
-python C:\Users\XGN\.codex\scripts\model-consultant.py --role knowledge --prompt knowledge.md
+python C:\Users\QuanLan?\.codex\scripts\model-consultant.py --role knowledge --template
+python C:\Users\QuanLan?\.codex\scripts\model-consultant.py --role knowledge --prompt knowledge.md
 ```
 
 Grok search/evidence retriever:
 
 ```powershell
-python C:\Users\XGN\.codex\scripts\model-consultant.py --role search --template
-python C:\Users\XGN\.codex\scripts\model-consultant.py --role search --prompt search.md
+python C:\Users\QuanLan?\.codex\scripts\model-consultant.py --role search --template
+python C:\Users\QuanLan?\.codex\scripts\model-consultant.py --role search --prompt search.md
 ```
 
 DeepSeek Chinese polish and logic reviewer:
 
 ```powershell
-python C:\Users\XGN\.codex\scripts\model-consultant.py --role polish --template
-python C:\Users\XGN\.codex\scripts\model-consultant.py --role polish --prompt polish.md
+python C:\Users\QuanLan?\.codex\scripts\model-consultant.py --role polish --template
+python C:\Users\QuanLan?\.codex\scripts\model-consultant.py --role polish --prompt polish.md
 ```
 
 Metrics:
 
 ```powershell
-python C:\Users\XGN\.codex\scripts\glm-module-worker.py --metrics-summary
-python C:\Users\XGN\.codex\scripts\model-consultant.py --role knowledge --metrics-summary
+python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --metrics-summary
+python C:\Users\QuanLan?\.codex\scripts\model-consultant.py --role knowledge --metrics-summary
 ```
 
 ## Required output contracts
@@ -149,3 +149,4 @@ Default decision ladder:
 - GPT-5.5/Codex must review all external-model outputs.
 - For security/auth/payment/data deletion/migrations, GPT-5.5 owns the implementation or at least the critical review.
 - Do not import long consultant transcripts into Codex context; summarize and keep sources/risks only.
+
