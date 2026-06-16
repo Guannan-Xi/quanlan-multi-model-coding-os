@@ -1,0 +1,48 @@
+[app]
+name = "QuanLan Multi-Model Coding OS"
+version = "0.1.0"
+default_temperature = 0.2
+max_tokens = 2048
+timeout_seconds = 120
+
+[workflow]
+planner_role = "planner"
+research_role = "researcher"
+coder_role = "coder"
+reviewer_role = "reviewer"
+
+[roles.planner]
+provider = "mock"
+model = "gpt-4.1"
+skill = "skills/planner/SKILL.md"
+base_url_env = "QUANLAN_PLANNER_BASE_URL"
+api_key_env = "QUANLAN_PLANNER_API_KEY"
+model_env = "QUANLAN_PLANNER_MODEL"
+default_base_url = "https://api.openai.com/v1"
+
+[roles.researcher]
+provider = "mock"
+model = "gpt-4.1-mini"
+skill = "skills/researcher/SKILL.md"
+base_url_env = "QUANLAN_RESEARCH_BASE_URL"
+api_key_env = "QUANLAN_RESEARCH_API_KEY"
+model_env = "QUANLAN_RESEARCH_MODEL"
+default_base_url = "https://api.openai.com/v1"
+
+[roles.coder]
+provider = "mock"
+model = "glm-5.2"
+skill = "skills/coder/SKILL.md"
+base_url_env = "QUANLAN_CODER_BASE_URL"
+api_key_env = "QUANLAN_CODER_API_KEY"
+model_env = "QUANLAN_CODER_MODEL"
+default_base_url = "https://api.openai.com/v1"
+
+[roles.reviewer]
+provider = "mock"
+model = "deepseek-reasoner"
+skill = "skills/reviewer/SKILL.md"
+base_url_env = "QUANLAN_REVIEW_BASE_URL"
+api_key_env = "QUANLAN_REVIEW_API_KEY"
+model_env = "QUANLAN_REVIEW_MODEL"
+default_base_url = "https://api.openai.com/v1"

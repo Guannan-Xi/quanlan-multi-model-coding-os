@@ -1,35 +1,38 @@
-﻿# Beginner Guide
+# Beginner Guide
 
-This strategy is a simple division of labor across models:
+Think of this project as a multi-model workflow.
 
-- **GPT**: figures out what you want
-- **GLM5.2**: writes the code
-- **DeepSeek**: checks logic and polishes docs
-- **Other models**: add news, facts, and domain knowledge
+## What it does
+- GPT analyzes the task first
+- GLM5.2 writes the code
+- DeepSeek reviews logic and polishes docs
+- Other models add news and domain knowledge
 
-## How to use it
-### Case 1: Normal coding
-Examples:
-- build a login page
-- fix a bug
-- refactor a module
+## How to reproduce
+### 1. Install Python
+Use Python 3.11 or newer.
 
-Flow: GPT → GLM5.2 → DeepSeek
+### 2. Install the project
+Run this in the repo folder:
+```powershell
+.\scripts\bootstrap.ps1
+```
 
-### Case 2: Coding + news/external knowledge
-Examples:
-- build a page showing the latest AI news
-- generate a form based on recent policy
+### 3. Fill config
+Copy `.env.example` to `.env`, then fill API keys and model endpoints.
 
-Flow: GPT → external info → GLM5.2 → DeepSeek
+### 4. Check the setup
+```powershell
+quanlan doctor
+```
 
-### Case 3: Documentation
-If you are writing a spec, guide, or summary, let DeepSeek polish and review the logic.
+### 5. Run a task
+```powershell
+quanlan run "Build a webpage showing the latest AI news"
+```
 
-## One-line rule
-**Think first, add facts, write code, review, then merge.**
+## One-line flow
+**GPT plan → add facts → GLM5.2 code → DeepSeek review → merge**
 
-## Notes
-- Mark uncertain information clearly
-- News needs timestamps
-- Do not let one model do everything alone
+## No API yet?
+The project has a `mock` mode so you can test the workflow first.

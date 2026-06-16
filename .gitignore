@@ -1,2 +1,18 @@
-﻿outputs/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.build/
+dist/
+
+# Virtual env
+.venv/
+venv/
+
+# Local env
+.env
+
+# Generated / local work
+outputs/
 work/
+runs/

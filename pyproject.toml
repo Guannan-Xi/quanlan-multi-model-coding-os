@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quanlan-multi-model-coding-os"
+version = "0.1.0"
+description = "Open-source multi-model coding OS with GPT planning, GLM5.2 coding, and DeepSeek review."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Guannan-Xi" }]
+keywords = ["ai", "multi-model", "coding", "workflow", "open-source"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+quanlan = "quanlan_os.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
