@@ -2,7 +2,7 @@
 $ScriptDir = Join-Path $HOME ".codex\scripts"
 
 Write-Host "== Skills =="
-foreach($s in 'quanlan-multi-model-coding-os','gpt55-headroom-glm-workforce','resource-budget-manager','skill-optimizer-control-plane'){
+foreach($s in 'quanlan-multi-model-coding-os','gpt55-headroom-glm-workforce','resource-budget-manager','skill-optimizer-control-plane','quanlan-command-runner','feishu-model-mirror-source'){
   $p = Join-Path $HOME ".codex\skills\$s\SKILL.md"
   if(Test-Path $p){ Write-Host "OK  $s" } else { Write-Host "MISS $s" }
 }
@@ -18,6 +18,15 @@ python (Join-Path $ScriptDir "glm-module-worker.py") --template | Select-Object 
 python (Join-Path $ScriptDir "model-consultant.py") --role knowledge --template | Select-Object -First 4
 python (Join-Path $ScriptDir "model-consultant.py") --role search --template | Select-Object -First 4
 python (Join-Path $ScriptDir "model-consultant.py") --role polish --template | Select-Object -First 4
+
+Write-Host "`n== QuanLan runner =="
+$Runner = Join-Path $HOME ".codex\tools\quanlan-runner\qlrun.py"
+if(Test-Path $Runner){
+  Write-Host "OK  qlrun.py"
+  python $Runner route-check
+} else {
+  Write-Host "MISS qlrun.py"
+}
 
 Write-Host "`nVerification complete. For live API tests, create a small prompt and run the helper commands in README.md."
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feishu Model Mirror"
+  short_description: "Keep model routes mirrored from Feishu"
+  default_prompt: "Use Feishu Model Mirror to keep provider/model/base URL fields sourced from Feishu while preserving only local runtime state."

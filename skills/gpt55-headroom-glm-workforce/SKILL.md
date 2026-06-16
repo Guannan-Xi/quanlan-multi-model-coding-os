@@ -1,31 +1,31 @@
-﻿---
+---
 name: gpt55-headroom-glm-workforce
-description: "QuanLan? coding strategy skill: GPT-5.5/Codex is the architect and verifier, Headroom compresses GPT context, and direct GLM acts as a bounded module workforce for low-risk code/test/diff drafts without worker Code. Use for programming tasks where the goal is to maximize verified slices per GPT call."
+description: "QuanLan/XGN coding strategy skill: GPT-5.5/Codex is the architect and verifier, Headroom compresses model context, and GLM is the default-first bounded workforce for small code/test/diff/report/script drafts. Use to save GPT calls while preserving Codex review and verification."
 ---
 
 # GPT-5.5 Architect + Headroom Context Saver + GLM Module Workforce
 
-This skill uses `Codex -> Headroom -> GLM` worker routing for bounded implementation help.
+This skill uses `Codex/GPT-5.5 -> Headroom` for architect work and `Codex local helper -> GLM direct` for bounded implementation help.
 
 Target architecture:
 
 ```text
 Codex / GPT-5.5 = architect, repository reader, shell runner, debugger, integrator, reviewer, final editor
-Direct GLM API   = cheap bounded module/code/test/diff draft worker
-worker Code      = removed from this strategy
+GLM direct jisu = default-first bounded module/code/test/diff/report/script draft workforce
+Legacy workers   = removed from this strategy
 ```
 
 
 ## Headroom token-saving integration
 
-Default QuanLan? cost-saving route for ordinary coding:
+Default XGN cost-saving route for ordinary coding:
 
 ```text
 Codex Desktop -> Headroom -> GPT-5.5 architect/integrator
-Codex local helper -> Headroom -> GLM endpoint -> bounded module draft
+Codex local helper -> https://jisu.wbizh.top/v1 -> GLM endpoint -> bounded module draft
 ```
 
-Use Headroom to reduce GPT/Codex context cost. GLM helper also defaults to Headroom via `GLM_BASE_URL=http://127.0.0.1:8787/v1`, but Codex must still avoid forwarding the full Headroom-expanded conversation to GLM. Codex must extract a compact worker packet first.
+Use Headroom to reduce GPT/Codex context cost. GLM helper bypasses Headroom by default via `GLM_BASE_URL=https://jisu.wbizh.top/v1` because the current Headroom upstream/key route returns 401 for the jisu GLM key. Codex must avoid forwarding the full conversation to GLM. Codex must extract a compact worker packet first.
 
 Recommended flow:
 
@@ -70,6 +70,49 @@ Exclude:
 - Headroom summaries unless directly relevant
 - broad architecture debate
 
+
+## GLM-workforce-first savings policy
+
+Default posture: GLM is the bounded workforce, not an optional reviewer. Use GLM aggressively for bounded low-risk production work to save GPT-5.5/Codex calls and improve wall-clock speed through parallel drafts.
+
+For every non-trivial coding/product slice, Codex should create at least one compact GLM packet before writing substantial generated content itself, unless a hard skip condition applies. Prefer GLM for:
+
+- small helper functions, adapters, parsers, validators
+- unit tests, smoke tests, API probe scripts, static-analysis scripts
+- configuration checks, JSON/schema validation helpers
+- localized UI/component snippets and copy-safe diffs
+- report drafts, button/test matrices, handoff summaries, risk checklists
+- Chinese text quality gates when DeepSeek is not necessary
+- repetitive transformations where Codex already knows the contract
+
+Codex should skip GLM only when at least one hard condition is true:
+
+- security/auth/payment/secret/deployment/deletion/data-loss logic is involved
+- architecture or public contract is still unclear
+- the change spans tightly coupled files and a compact packet would omit essential context
+- real-time evidence is required first, so Grok/search must answer before coding
+- the task is truly tiny, under about 5 minutes, and produces no reusable draft/checklist/test/report
+- GLM failed/noised once for the same packet and shrinking is not worth it
+
+When GLM is skipped, record all three fields in handoff/status:
+
+```text
+GLM skipped reason:
+Why GPT/Codex direct is cheaper:
+What would have been delegated to GLM:
+```
+
+Do not use "Codex is faster" as a generic skip reason. It is valid only for tiny no-reuse edits.
+
+Required handoff fields for worker usage:
+
+```text
+GLM used/skipped:
+GLM model/risk:
+Worker packet type: code|diff|test|report|script|matrix|review
+Accepted output: yes/no/partial
+Verification:
+```
 
 ## Mandatory control rule
 
@@ -129,18 +172,64 @@ Avoid GLM when:
 - the correct behavior depends on hidden project conventions not included in the prompt
 - Codex would need more time to review the GLM output than to write it directly
 
+
+
+## Recommended default strategy after route benchmark
+
+Benchmark result, using healthy GLM direct route `https://jisu.wbizh.top/v1`:
+
+```text
+6 independent small packets with glm-5 serial: 38.324s total, 6/6 success, avg 6.387s each
+Estimated Codex/GPT direct generation for the same tiny set: about 15-30s, but spends GPT output/reasoning bandwidth
+Expected GLM parallel 2: about 19-25s wall-clock
+Expected GLM parallel 3: about 13-18s wall-clock
+```
+
+Therefore optimize for verified useful slices per GPT high-value call, not raw serial speed.
+
+Default dispatch:
+
+```text
+1 tiny no-reuse edit under about 5 minutes: Codex may do it directly; record the three skip fields.
+1 non-trivial bounded slice: use 1 GLM worker minimum.
+2 independent bounded subtasks: use GLM parallel 2 by default.
+3 independent bounded subtasks: use GLM parallel 3 by default when machine/network are healthy.
+4-6 independent bounded subtasks: use GLM parallel 3; allow parallel 4 only after resource preflight is healthy and outputs are short.
+High-risk, security/auth/payment/deletion/migration, unclear architecture, or real-time evidence gaps: Codex/GPT owns it; GLM may only draft tests/checklists if safe.
+```
+
+Acceptance rule:
+
+```text
+GLM-workforce-first is both a bandwidth and speed strategy.
+Use GLM to create multiple bounded drafts in parallel while Codex reads, verifies, and integrates.
+Skip GLM only for hard skip conditions or tiny no-reuse edits.
+```
+
+Status/handoff must still record:
+
+```text
+GLM used/skipped:
+GLM model/risk:
+Worker packet type:
+Accepted output: yes/no/partial
+Verification:
+Latency note: serial|parallel-2|parallel-3|skipped-Codex-faster
+```
+
 ## Resource-budget integration
 
 Use with `resource-budget-manager`:
 
 ```text
-Default: 0-1 GLM worker per small slice
-Medium independent work: 1-2 GLM workers
-Hard cap: 3 GLM workers only when contexts are independent and outputs are small
+Default: 1 GLM worker minimum for any non-trivial small slice unless hard-skipped
+Medium independent work: 2 GLM workers by default
+Healthy independent work: 3 GLM workers by default
+Exceptional short independent work: 4 GLM workers hard cap
 Timeout target: 60-180 seconds per GLM call
 ```
 
-Do not launch redundant GLM calls for the same question. If GLM fails or returns noisy output once, Codex should finish the slice directly or shrink the packet.
+Do not launch redundant GLM calls for the same question; use cache for repeats. If one GLM packet fails, shrink or replace that packet; do not stop other independent GLM workers that are still useful.
 
 ## Prompt contract
 
@@ -207,19 +296,48 @@ Before applying GLM output, Codex verifies:
 
 If GLM returns a patch, Codex should prefer applying it through a safe patch tool or manual edit, then inspect the actual diff. Never trust a GLM success claim without local verification when verification is available.
 
+## Quality gate for extreme bandwidth mode
+
+Extreme GLM concurrency must not lower the final merge bar.
+
+Hard rules:
+
+- GLM may draft many things in parallel, but GLM never has merge authority.
+- Codex must review every GLM output against the real repo before applying it.
+- Codex must inspect the final diff after applying any GLM-derived change.
+- Codex must run the cheapest relevant verification before accepting the slice.
+- High-risk work may use GLM only for checklists/tests/review notes, not implementation.
+- If two GLM outputs conflict, Codex chooses one or rewrites; do not blend blindly.
+- If a GLM output invents APIs, paths, dependencies, or hidden business rules, reject it and record the failure.
+- If verification fails after applying GLM output, revert or patch only the GLM-derived change and re-verify.
+
+Acceptance gate:
+
+```text
+Accepted GLM output = Codex reviewed scope + inspected diff + ran verification + recorded result.
+```
+
+Parallelism is allowed only up to Codex's ability to review immediately. Do not queue a pile of unreviewed GLM drafts that grows context or hides defects.
+
 ## Local helper script
 
 Optional helper:
 
 ```powershell
-python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --task task.md --model glm-4.5
+python C:\Users\XGN\.codex\scripts\glm-module-worker.py --task task.md --model glm-4.5
+```
+
+Preferred Windows launcher through QuanLan runner:
+
+```powershell
+python C:\Users\XGN\.codex\tools\quanlan-runner\qlrun.py glm-packet --task task.md --mode json --risk low
 ```
 
 Environment variables:
 
 ```text
 GLM_API_KEY       required
-GLM_BASE_URL      optional, default https://open.bigmodel.cn/api/paas/v4/
+GLM_BASE_URL      optional, default https://jisu.wbizh.top/v1
 GLM_MODEL         optional, default glm-4.5
 ```
 
@@ -229,20 +347,20 @@ The helper prints raw GLM output to stdout. Codex remains responsible for applyi
 
 Prefer `gpt55-headroom-glm-workforce` for bounded code/test/diff generation. Legacy worker worker skills have been removed.
 
-Do not route through worker Code. Use Codex/GPT-5.5 plus Headroom, GLM, Gemini, Grok, and DeepSeek roles instead.
+Do not route through legacy worker tools. Use Codex/GPT-5.5 plus Headroom, GLM, Gemini, Grok, and DeepSeek roles instead.
 
 
 ## Extreme throughput upgrades
 
-The helper `C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py` supports cost/performance controls for squeezing API bandwidth while keeping Codex as the verifier.
+The helper `C:\Users\XGN\.codex\scripts\glm-module-worker.py` supports cost/performance controls for squeezing API bandwidth while keeping Codex as the verifier.
 
 ### Caching
 
 Default: cache enabled.
 
 ```powershell
-python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --task task.md
-python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --task task.md --no-cache
+python C:\Users\XGN\.codex\scripts\glm-module-worker.py --task task.md
+python C:\Users\XGN\.codex\scripts\glm-module-worker.py --task task.md --no-cache
 ```
 
 Cache key includes base URL, model, mode, temperature, max tokens, and task prompt. Use cache for retries, repeated workers, and stuck-turn recovery. Disable cache only when intentionally sampling a new answer.
@@ -250,7 +368,7 @@ Cache key includes base URL, model, mode, temperature, max tokens, and task prom
 Cache path:
 
 ```text
-C:\Users\QuanLan?\.codex\glm-cache
+C:\Users\XGN\.codex\glm-cache
 ```
 
 ### Metrics
@@ -258,13 +376,13 @@ C:\Users\QuanLan?\.codex\glm-cache
 Default: metrics enabled.
 
 ```powershell
-python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --metrics-summary
+python C:\Users\XGN\.codex\scripts\glm-module-worker.py --metrics-summary
 ```
 
 Metrics path:
 
 ```text
-C:\Users\QuanLan?\.codex\metrics\glm-worker-runs.jsonl
+C:\Users\XGN\.codex\metrics\glm-worker-runs.jsonl
 ```
 
 Each row records model, task hash, cache hit, status, seconds, prompt/output chars, and estimated tokens. Use this to optimize for verified slices per hour, not raw worker count.
@@ -307,8 +425,8 @@ Prefer `diff` for file patches, `code` for snippets, and `json` for review/class
 Use batch mode when 2-5 subtasks share the same context or are independent files with similar contracts.
 
 ```powershell
-python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --batch-template
-python C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py --batch-dir .\.ai\glm-tasks --parallel 2 --mode diff --auto-model --risk low
+python C:\Users\XGN\.codex\scripts\glm-module-worker.py --batch-template
+python C:\Users\XGN\.codex\scripts\glm-module-worker.py --batch-dir .\.ai\glm-tasks --parallel 2 --mode diff --auto-model --risk low
 ```
 
 Rules:
@@ -337,11 +455,12 @@ Never let parallel GLM workers edit files directly. They write output files only
 
 For each coding slice:
 
-1. Can Codex finish faster than preparing a GLM packet? If yes, skip GLM.
-2. Is there repetitive or localized code generation? Use one GLM worker.
-3. Do 2-5 subtasks share context? Use batch prompt or batch-dir.
-4. Are files independent and resources healthy? Use parallel 2-3.
-5. Did GLM output fail once? Shrink the packet or finish in Codex; do not retry the same prompt repeatedly.
+1. Is the task bounded and low/medium risk? Use one GLM worker minimum.
+2. Can it be split into independent draft/test/report/checklist packets? Use parallel 2-3.
+3. Are there 4 short independent packets and resource preflight is healthy? Use parallel 4.
+4. Do 2-5 subtasks share context? Use batch prompt or batch-dir.
+5. Is the task tiny and no-reuse? Codex may skip GLM and record the three skip fields.
+6. Did one GLM output fail once? Shrink/replace that packet or let Codex cover only that packet; do not retry the same prompt repeatedly.
 
 Optimization target:
 

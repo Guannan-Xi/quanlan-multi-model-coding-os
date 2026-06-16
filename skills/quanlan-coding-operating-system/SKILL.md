@@ -1,11 +1,11 @@
-﻿---
+---
 name: quanlan-coding-operating-system
-description: "Primary global dispatcher for QuanLan? programming work. Trigger for every coding, debugging, implementation, refactoring, testing, deployment fix, project continuation, stuck-thread recovery, or multi-service task. Coordinates cross-thread reuse, context budgeting, task slicing, direct GLM module workers, Headroom checks when relevant, verification, and handoff."
+description: "Primary global dispatcher for QuanLan/XGN programming work. Trigger for every coding, debugging, implementation, refactoring, testing, deployment fix, project continuation, stuck-thread recovery, or multi-service task. Coordinates cross-thread reuse, context budgeting, task slicing, direct GLM module workers, Headroom checks when relevant, verification, and handoff."
 ---
 
-# QuanLan? Coding Operating System
+# QuanLan Coding Operating System
 
-This is the top-level dispatcher for QuanLan? coding work. Use it before acting on any programming-related request.
+This is the top-level dispatcher for QuanLan/XGN coding work. Use it before acting on any programming-related request.
 
 It does not replace the lower-level skills. It decides how to combine them.
 
@@ -21,9 +21,10 @@ For every programming-related request:
 2. Use `large-project-task-slicer` to choose one bounded slice.
 3. Use `context-budget-guard` to set scope, files, verification, and stop condition.
 4. Use `resource-budget-manager` to choose safe worker counts, timeouts, route/channel, and downgrade rules.
-5. Use `quanlan-multi-model-coding-os` as the default multi-model router.
-6. Use `gpt55-headroom-glm-workforce` for bounded code/test/diff worker packets.
-7. 8. Use `handoff-before-compaction` before stopping, interruption, risky continuation, or context growth.
+5. Use `quanlan-command-runner` before ad-hoc complex PowerShell, inline Python, JSON/UTF-8 handling, route checks, GLM packet launching, benchmark probes, or handoff/status writing.
+6. Use `xgn-multi-model-coding-os` as the default multi-model router.
+7. Use `gpt55-headroom-glm-workforce` for bounded code/test/diff worker packets.
+8. Use `handoff-before-compaction` before stopping, interruption, risky continuation, or context growth.
 9. Use `headroom` as the default token-saving route; check health only when routing, proxy health, stuck thinking, or Headroom itself is relevant.
 
 ## Role split
@@ -45,6 +46,15 @@ direct GLM module workers own:
 - localized tests or scripts
 - mechanical refactors inside allowed files
 
+GLM workforce-first rule:
+
+- Every non-trivial slice should launch at least one GLM packet unless a hard skip condition applies.
+- For independent subtasks, prefer 2 GLM workers by default and 3 when healthy.
+- Allow 4 only for short, independent, low-risk outputs with healthy resources.
+- Codex/GPT should spend its slow calls on architecture, packet design, review, integration, and final judgment.
+- If skipping GLM, record: skipped reason, why GPT/Codex direct is cheaper, and what would have been delegated.
+- Quality gate: GLM drafts can be parallel, but Codex merge/acceptance must be serial, reviewed, diff-inspected, verified, and recorded.
+
 External workers must not own architecture, broad scope, final acceptance, or unrelated refactors.
 
 ## Work mode selection
@@ -56,15 +66,15 @@ Choose the smallest mode that fits:
 Use when the change is one obvious edit or a read-only inspection.
 
 - Codex may implement directly.
-- Still use the Worker strategy as a reviewer if available and overhead is reasonable.
-- If skipping external workers, say why briefly only when relevant.
+- Still use GLM for a reviewer/checklist if the output is reusable.
+- Skip GLM only for tiny no-reuse edits and record the three skip fields when the slice is non-trivial.
 
 ### Mode B: small bounded bugfix
 
 Use when there is one module or 1-3 files.
 
 - Codex defines the slice.
-- Use one direct GLM worker or reviewer.
+- Use one direct GLM worker minimum; use two if test/report/checklist can run independently.
 - Codex reviews the diff/result and validates.
 
 ### Mode C: medium feature/repair
@@ -72,7 +82,7 @@ Use when there is one module or 1-3 files.
 Use when frontend/backend/tests or multiple independent modules are involved.
 
 - Codex defines contracts first.
-- Launch 2-3 direct GLM workers if file boundaries are independent.
+- Launch 2-3 direct GLM workers by default if file boundaries are independent.
 - Integrate after the worker wave.
 
 ### Mode D: large project recovery
@@ -81,7 +91,7 @@ Use when inheriting stuck threads, multi-project work, deployment, or browser va
 
 - Old threads are read-only sources.
 - New work proceeds in slices.
-- Launch workers in waves of 3-6 only when boundaries are clear.
+- Launch GLM workers in waves of 2-3 by default; allow 4 only for short independent outputs. Do not use 5-6 unless the user explicitly asks and resources are verified healthy.
 - Write or update a handoff at the end of each slice, then continue automatically when safe.
 
 
@@ -215,7 +225,7 @@ Do not jump to full workflow when a monkeypatch or route-level check proves the 
 
 ### direct GLM worker reliability
 
-- Prefer `C:\Users\QuanLan?\.codex\scripts\glm-module-worker.py` for bounded code/test/diff packets.
+- Prefer `C:\Users\XGN\.codex\scripts\glm-module-worker.py` for bounded code/test/diff packets.
 - Use cache, metrics, strict output modes, and risk-based model routing.
 - If GLM returns noisy output once, shrink the packet or let Codex finish the slice.
 - Do not route through worker Code; this strategy has removed worker workers.
@@ -235,9 +245,17 @@ Handoff is not just a final report. Use it as a cache for:
 
 For Windows coding work, avoid making PowerShell carry complex logic.
 
+- Prefer `quanlan-command-runner` and its fixed runner:
+
+```powershell
+python C:\Users\XGN\.codex\tools\quanlan-runner\qlrun.py <command> <args>
+```
+
 - Use PowerShell for simple inspection commands only.
 - Use Python scripts for long prompts, JSON, UTF-8 text edits, worker execution, and multi-step orchestration.
-- Prefer the Python GLM helper: `C:\Users\QuanLan?\.codex\skills\worker-code-executor\scripts\run_worker_task.py`.
+- Prefer `qlrun.py` commands such as `read-structure`, `safe-grep`, `json-check`, `route-check`, `glm-packet`, and `handoff-write` before writing one-off shell scripts.
+- Prefer the Python GLM helper: `C:\Users\XGN\.codex\scripts\glm-module-worker.py`.
+- Never use Bash here-doc syntax such as `python <<'PY'` or `cat <<EOF` in PowerShell.
 - Switch away from PowerShell after two quoting/encoding/tooling failures in the same slice.
 
 ## Automatic slice chaining
@@ -353,7 +371,7 @@ Do not flood the user with full logs unless the exact log text is the deliverabl
 
 Some Codex Desktop capabilities are control-plane tools, not ordinary coding tools: thread management (`codex_app.*`), Browser/in-app validation tools, web/tool search, and Node REPL helpers. If a task depends on these tools, verify that the current route exposes them before entering a long reasoning or automation loop.
 
-Current known failure mode on QuanLan? Windows setup: Headroom/OpenAI-compatible relay may sanitize unsupported Responses tools and drop Codex Desktop-only tools. Symptoms include stuck thinking, inability to inspect/send messages to threads, or Browser validation never starting.
+Current known failure mode on XGN Windows setup: Headroom/OpenAI-compatible relay may sanitize unsupported Responses tools and drop Codex Desktop-only tools. Symptoms include stuck thinking, inability to inspect/send messages to threads, or Browser validation never starting.
 
 For stuck-thread recovery, heartbeat inspection, or cross-thread coordination:
 
@@ -366,7 +384,7 @@ For stuck-thread recovery, heartbeat inspection, or cross-thread coordination:
 
 For coding work, call `resource-budget-manager` before worker waves, Browser validation, service restarts, or recovery of stuck threads.
 
-Use the observed QuanLan? bottlenecks as defaults:
+Use the observed XGN bottlenecks as defaults:
 
 - If Headroom optimized context is still above about 25k tokens, split the turn or write handoff before adding workers.
 - If Headroom logs dropped desktop tools, do not attempt thread/Browser/control-plane actions through that route.

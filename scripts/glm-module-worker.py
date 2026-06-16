@@ -18,7 +18,7 @@ except ImportError as exc:
         "Missing dependency: openai. Install with: python -m pip install openai"
     ) from exc
 
-DEFAULT_BASE_URL = "https://open.bigmodel.cn/api/paas/v4/"
+DEFAULT_BASE_URL = "https://jisu.wbizh.top/v1"
 CACHE_DIR = Path.home() / ".codex" / "glm-cache"
 METRICS_DIR = Path.home() / ".codex" / "metrics"
 METRICS_PATH = METRICS_DIR / "glm-worker-runs.jsonl"

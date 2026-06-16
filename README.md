@@ -19,7 +19,7 @@ Most AI workflows ask one model to do everything. QuanLan® does the opposite:
 ```text
 Codex / GPT-5.5 = architect, executor, verifier, final judge
 Headroom        = universal token compression gateway
-GLM             = bounded code/test/diff workforce
+GLM             = concurrent bounded code/test/diff workforce
 Gemini          = domain and world-knowledge consultant
 Grok            = real-time evidence and source retriever
 DeepSeek        = Chinese polish and logic-review consultant
@@ -45,7 +45,13 @@ Headroom is the default route for token-heavy model calls. Worker scripts record
 
 Headroom 默认作为所有重上下文调用的压缩网关；worker 脚本会记录延迟、缓存命中、估算 token、模型选择和执行状态。你优化的不是感觉，而是数据。
 
-### 5. It optimizes for verified throughput
+### 5. It squeezes request bandwidth without surrendering quality
+
+GLM is no longer just a helper. It is a bounded workforce. For non-trivial slices, the default is to dispatch compact GLM packets, often 2-3 in parallel when tasks are independent. Codex keeps merge authority: every GLM output must be reviewed, diff-inspected, verified, and recorded before it is accepted.
+
+GLM 不再只是“有空问一下”的助手，而是一支有边界的小工队。非平凡任务默认派 GLM 小包，独立任务可 2-3 并发，短小清晰任务可到 4 个上限。但合入权仍归 Codex：每个 GLM 输出都必须经过审查、diff 检查、验证和记录。
+
+### 6. It optimizes for verified throughput
 
 The target metric is not “more agents”. It is:
 
@@ -54,6 +60,39 @@ verified useful slices per expensive model call
 ```
 
 目标不是多开模型、堆并发，而是：**每一次昂贵模型调用，换来更多已经验证的有效进展。**
+
+---
+
+## Quality Gate / 质量闸
+
+```text
+GLM drafts in parallel.
+Codex accepts serially.
+No GLM output is trusted until Codex reviews scope, inspects diff, runs verification, and records the result.
+```
+
+```text
+GLM 可以并发出草稿。
+Codex 必须串行验收。
+任何 GLM 输出只有通过范围审查、diff 检查、验证和记录，才算被接受。
+```
+
+Default concurrency:
+
+```text
+1 non-trivial slice: at least 1 GLM packet
+2 independent packets: default parallel 2
+3 independent packets: parallel 3 when healthy
+4 short independent packets: hard cap 4
+```
+
+Skip GLM only with a recorded reason:
+
+```text
+skipped reason
+why GPT/Codex direct is cheaper
+what would have been delegated to GLM
+```
 
 ---
 
@@ -77,6 +116,13 @@ Restart Codex Desktop or open a new terminal, then verify:
 
 ```powershell
 .\VERIFY.ps1
+```
+
+The installer also installs the fixed Windows runner:
+
+```powershell
+python $HOME\.codex\tools\quanlan-runner\qlrun.py route-check
+python $HOME\.codex\tools\quanlan-runner\qlrun.py glm-packet --task .\task.md --mode json --risk low
 ```
 
 ---
