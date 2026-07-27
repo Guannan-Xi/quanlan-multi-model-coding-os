@@ -1,0 +1,7 @@
+interface:
+  display_name: "Three Project Optimizer Threads"
+  short_description: "Start three standby threads and self-optimizers for Quanlan/XGN projects."
+  default_prompt: "Use $tri-project-optimizer-threads to start standby optimization threads and self-optimizers for 全澜小猪理, QL脑电分析平台, and 自媒体小猪理."
+
+policy:
+  allow_implicit_invocation: true

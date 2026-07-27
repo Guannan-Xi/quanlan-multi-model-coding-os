@@ -1,0 +1,136 @@
+{
+  "prompt_sha256": "2504d4494cbb67f219616d0eda6bd0dd4d3a04f5c45b813a756f459d47a9a372",
+  "preflight": {
+    "selected": [
+      "opus48"
+    ],
+    "selected_fingerprints": [
+      "218963010fec"
+    ],
+    "verified_unavailable": []
+  },
+  "routes": {
+    "usable": [
+      {
+        "route_id": "deepseek-official",
+        "protocol": "openai",
+        "source": "verified-registry",
+        "model_fingerprint": "5ef643cf4e0c",
+        "json_mode": true,
+        "json_schema": false,
+        "review_tool_call": false,
+        "configured": true
+      },
+      {
+        "route_id": "gemini",
+        "protocol": "openai",
+        "source": "verified-registry",
+        "model_fingerprint": "855faba1d992",
+        "json_mode": true,
+        "json_schema": false,
+        "review_tool_call": false,
+        "configured": true
+      },
+      {
+        "route_id": "headroom-lane-1",
+        "protocol": "openai",
+        "source": "verified-registry",
+        "model_fingerprint": "ffc50c70661c",
+        "json_mode": true,
+        "json_schema": false,
+        "review_tool_call": false,
+        "configured": true
+      },
+      {
+        "route_id": "headroom-lane-2",
+        "protocol": "openai",
+        "source": "known-headroom",
+        "model_fingerprint": "ffc50c70661c",
+        "json_mode": false,
+        "json_schema": false,
+        "review_tool_call": false,
+        "configured": true
+      },
+      {
+        "route_id": "headroom-lane-3",
+        "protocol": "openai",
+        "source": "known-headroom",
+        "model_fingerprint": "ffc50c70661c",
+        "json_mode": false,
+        "json_schema": false,
+        "review_tool_call": false,
+        "configured": true
+      },
+      {
+        "route_id": "opus48",
+        "protocol": "openai",
+        "source": "verified-registry",
+        "model_fingerprint": "218963010fec",
+        "json_mode": true,
+        "json_schema": false,
+        "review_tool_call": true,
+        "configured": true
+      }
+    ],
+    "unavailable": [
+      {
+        "route_id": "anthropic",
+        "missing": [
+          "model"
+        ],
+        "source": "known",
+        "configured": false
+      },
+      {
+        "route_id": "minimax",
+        "missing": [
+          "model"
+        ],
+        "source": "quanlan-resolver",
+        "configured": false
+      },
+      {
+        "route_id": "openai",
+        "missing": [
+          "base_url",
+          "model"
+        ],
+        "source": "known",
+        "configured": false
+      }
+    ],
+    "excluded": [
+      {
+        "route_id": "glm",
+        "reason": "excluded by user",
+        "source": "verified-registry"
+      }
+    ],
+    "blocked": [
+      {
+        "route_id": "deepseek",
+        "reason": "blocked by global policy: legacy DEEPSEEK_CLAUDECC route must not be used",
+        "source": "verified-registry"
+      },
+      {
+        "route_id": "grok",
+        "reason": "SEARCH route lists Grok models but completion calls return 403; alternate configured relays return 401/403/503",
+        "source": "verified-registry"
+      }
+    ]
+  },
+  "selected": [
+    "opus48"
+  ],
+  "duplicates": [],
+  "results": [
+    {
+      "route_id": "opus48",
+      "status": "failed",
+      "latency_ms": 360465,
+      "attempts": 2,
+      "repair_prompt_sha256": null,
+      "raw_response_sha256": null
+    }
+  ]
+}

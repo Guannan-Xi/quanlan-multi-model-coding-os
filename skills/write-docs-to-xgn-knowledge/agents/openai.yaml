@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "写入郤冠楠知识库"
+  short_description: "写文档时默认创建到郤冠楠知识库。"
+  default_prompt: "创建或维护文档时，把郤冠楠知识库作为默认飞书落点。"

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Code Impact Guard"
+  short_description: "Mandatory before/after guard for any code change."
+  default_prompt: "Use $root-cause-change-default for any code modification: record the pre-change architecture, keep the edit scoped, and compare post-change impact before accepting side effects."
+
+policy:
+  allow_implicit_invocation: true

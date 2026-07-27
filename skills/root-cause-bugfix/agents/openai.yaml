@@ -1,0 +1,7 @@
+interface:
+  display_name: "Root Cause & Code Impact"
+  short_description: "Root-cause fixes plus mandatory impact checks for code edits."
+  default_prompt: "Use $root-cause-bugfix to modify code with a pre-change architecture snapshot, root-cause discipline, scoped edits, post-change impact comparison, and workflow verification."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quanlan Product Catalog"
+  short_description: "Resolve Quanlan official product names from Feishu catalog"
+  default_prompt: "Use the Quanlan product catalog to resolve official product names and product-series wording before writing sales or competitor research."

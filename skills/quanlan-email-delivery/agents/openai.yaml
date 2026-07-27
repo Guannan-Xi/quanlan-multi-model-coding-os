@@ -1,0 +1,3 @@
+display_name: 全澜邮件发送
+short_description: 复制、测试并使用全澜 SMTP 邮件发送配置。
+default_prompt: 配置全澜邮件发送，测试 SMTP，并在需要时发送素材包。

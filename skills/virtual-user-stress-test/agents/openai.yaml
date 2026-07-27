@@ -1,0 +1,7 @@
+interface:
+  display_name: "拿出去溜溜"
+  short_description: "世界级虚拟用户红队测试并多轮优化作品"
+  default_prompt: "Use $virtual-user-stress-test to 拿出去溜溜 this product, copy, or creative work with world-class synthetic red-team feedback."
+
+policy:
+  allow_implicit_invocation: true

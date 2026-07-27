@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quanlan Price Lookup"
+  short_description: "Look up Quanlan official product prices from the primary Feishu price table."
+  default_prompt: "Use $quanlan-price-lookup to answer this Quanlan product price question from the official price table."

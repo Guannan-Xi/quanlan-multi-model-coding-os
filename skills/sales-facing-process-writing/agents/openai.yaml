@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sales-Facing Process Writing"
+  short_description: "Make sales docs practical and usable"
+  default_prompt: "Use $sales-facing-process-writing to review this sales process document and rewrite it as practical frontline sales instructions."

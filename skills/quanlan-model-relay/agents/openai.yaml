@@ -1,0 +1,3 @@
+display_name: 全澜模型中转
+short_description: 复制并复用全澜国外模型中转 key 与 base URL 配置。
+default_prompt: 把全澜中转方案和 key 文件复制到目标工程，并检查配置是否齐全。

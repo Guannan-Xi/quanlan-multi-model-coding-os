@@ -1,0 +1,3 @@
+display_name: Feishu Docs Ops
+short_description: Read, create, append, and reorganize Feishu docs and wiki spaces with safe local scripts.
+default_prompt: Use Feishu Docs Ops to inspect or operate Feishu documents, wiki spaces, shortcuts, and bot messages. Prefer safe read/create/shortcut workflows and avoid deletion unless explicitly enabled.

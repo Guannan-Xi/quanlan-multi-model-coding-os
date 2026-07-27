@@ -1,0 +1,3 @@
+display_name: Daily Work Summary Plan
+short_description: Summarize all Codex threads and Xiaozhuli-visible Feishu chats, plan tomorrow, and send/prepend the report.
+default_prompt: 总结今天所有 Codex 对话和小猪理可见的飞书聊天，制定明天计划，并通过全澜小猪理发给我、追加到日报顶部。

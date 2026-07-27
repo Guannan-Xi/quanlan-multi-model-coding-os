@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Figure Polish"
+  short_description: "Scientific figure, caption, methods, and report review"
+  default_prompt: "Use $scientific-figure-polish to review a scientific report, caption, or EEG/PAC figure."

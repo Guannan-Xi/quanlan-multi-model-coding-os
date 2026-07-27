@@ -1,0 +1,7 @@
+interface:
+  display_name: "Anti-Hallucination Default"
+  short_description: "Adds verification and uncertainty checks to every task."
+  default_prompt: "Use $anti-hallucination-default to verify assumptions and reduce hallucinations before answering."
+
+policy:
+  allow_implicit_invocation: true

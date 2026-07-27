@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "verified_at": "2026-07-10T22:09:09+08:00",
+  "routes": [
+    {
+      "route_id": "deepseek-official",
+      "provider": "deepseek-official-local-relay",
+      "protocol": "openai",
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url_env": "DEEPSEEK_REVIEW_LOCAL_BASE_URL",
+      "model_id": "deepseek-v4-pro",
+      "model_identity": "deepseek:deepseek-v4-pro",
+      "json_mode": true,
+      "verification": "local health and authenticated model-list probe; upstream domain locked to api.deepseek.com"
+    },
+    {
+      "route_id": "opus48",
+      "provider": "llm-all-openai-compatible",
+      "protocol": "openai",
+      "api_key_env": "REVIEW_MODEL_OPUS48_API_KEY",
+      "base_url_env": "REVIEW_MODEL_OPUS48_BASE_URL",
+      "model_env": "REVIEW_MODEL_OPUS48_MODEL",
+      "model_identity": "anthropic:claude-opus-4-8",
+      "json_mode": false,
+      "verification": "user-selected independent llm-all OneAPI/OpenAI-compatible route; fixed model claude-opus-4-8; authenticated gateway probe reached the endpoint; JSON contract is enforced by the prompt"
+    },
+    {
+      "route_id": "gemini",
+      "provider": "gemini",
+      "protocol": "openai",
+      "api_key_env": "KNOWLEDGE_MODEL_KEY",
+      "base_url_env": "KNOWLEDGE_MODEL_BASE_URL",
+      "model_env": "KNOWLEDGE_MODEL_ID",
+      "json_mode": true,
+      "verification": "live JSON contract probe"
+    },
+    {
+      "route_id": "headroom-lane-1",
+      "provider": "openai-compatible",
+      "protocol": "openai",
+      "api_key_env": "LLM_ALL_HEADROOM_LANE_1_API_KEY",
+      "base_url_env": "LLM_ALL_HEADROOM_LANE_1_BASE_URL",
+      "model_env": "LLM_ALL_HEADROOM_LANE_1_MODEL",
+      "json_mode": true,
+      "verification": "live JSON contract probe"
+    }
+  ],
+  "excluded_routes": [
+    {
+      "route_id": "glm",
+      "reason": "excluded by user"
+    }
+  ],
+  "blocked_routes": [
+    {
+      "route_id": "deepseek",
+      "reason": "blocked by global policy: legacy DEEPSEEK_CLAUDECC route must not be used"
+    },
+    {
+      "route_id": "grok",
+      "reason": "SEARCH route lists Grok models but completion calls return 403; alternate configured relays return 401/403/503"
+    }
+  ]
+}

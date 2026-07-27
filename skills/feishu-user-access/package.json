@@ -1,0 +1,10 @@
+{
+  "name": "feishu-user-access",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Feishu access via personal OAuth (user_access_token)",
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}

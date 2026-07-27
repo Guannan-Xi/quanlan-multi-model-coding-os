@@ -1,0 +1,7 @@
+interface:
+  display_name: "Global Local Dev Before Code Change"
+  short_description: "Global rule: local-dev first, confirm online push."
+  default_prompt: "Use $local-dev-before-code-change for this code change and ask before any online push or deploy."
+
+policy:
+  allow_implicit_invocation: true

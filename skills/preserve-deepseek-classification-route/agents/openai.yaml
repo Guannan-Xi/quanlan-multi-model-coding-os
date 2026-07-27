@@ -1,0 +1,3 @@
+display_name: Preserve DeepSeek Classification
+short_description: Keep every message routed through local DeepSeek classification before any optimization path handles it.
+default_prompt: Optimize this without changing the invariant that every incoming message must pass through the local DeepSeek classifier before routing, templates, retrieval, fallback, or reply generation. Verify the optimized path is classified first.

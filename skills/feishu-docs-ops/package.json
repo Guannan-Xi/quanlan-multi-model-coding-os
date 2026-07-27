@@ -1,0 +1,19 @@
+{
+  "name": "feishu-direct",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "raw": "node feishu-docs.mjs raw",
+    "create": "node feishu-docs.mjs create",
+    "send": "node feishu-im.mjs send",
+    "token": "node feishu-im.mjs token",
+    "oauth:login": "node feishu-oauth.mjs login",
+    "oauth:whoami": "node feishu-oauth.mjs whoami",
+    "oauth:status": "node feishu-oauth.mjs status"
+  },
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "^1.48.0",
+    "dotenv": "^16.4.7"
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Collaboration Efficiency Default"
+  short_description: "Keeps Codex work focused and adds one practical collaboration tip."
+  default_prompt: "Use $collaboration-efficiency-default to keep this task focused and end with one useful collaboration suggestion."
+
+policy:
+  allow_implicit_invocation: true

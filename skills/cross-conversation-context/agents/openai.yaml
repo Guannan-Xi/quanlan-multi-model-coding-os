@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cross Conversation Context"
+  short_description: "Reference useful context from other Codex chats"
+  default_prompt: "Use $cross-conversation-context to recover the relevant context from my earlier Codex conversation and continue from there."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "小猪理上班"
+  short_description: "创建三个小猪理值班对话并打开本地页面"
+  default_prompt: "Use $xiaozhuli-start-work when I say 小猪理们开始上班."
+policy:
+  allow_implicit_invocation: true

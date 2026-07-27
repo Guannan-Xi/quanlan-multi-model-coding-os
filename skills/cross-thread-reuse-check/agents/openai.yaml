@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cross-Thread Reuse Check"
+  short_description: "Check prior Codex threads before repeating work."
+  default_prompt: "Use $cross-thread-reuse-check before starting this task so prior thread progress and artifacts are reused."

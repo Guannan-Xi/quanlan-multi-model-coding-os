@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Handoff"
+  short_description: "Project hygiene for Codex development, docs, Git, and GitHub."
+  default_prompt: "Use $codex-project-handoff to finish this project change with verification, documentation, and Git hygiene."
+policy:
+  allow_implicit_invocation: true

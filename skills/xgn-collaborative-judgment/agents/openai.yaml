@@ -1,0 +1,8 @@
+interface:
+  display_name: "XGN 协作判断"
+  short_description: "蒸馏审美、意图和协作方式"
+  brand_color: "#167D7F"
+  default_prompt: "Use $xgn-collaborative-judgment to infer my real intent from repeated edits and suggest a better prompt."
+
+policy:
+  allow_implicit_invocation: true

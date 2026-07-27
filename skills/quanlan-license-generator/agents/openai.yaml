@@ -1,0 +1,3 @@
+﻿display_name: Quanlan License Generator
+short_description: Generate C64RS/neurorecorder license text from a machine code and validity days.
+default_prompt: Generate a Quanlan license from this machine code and validity days, then return the license text.

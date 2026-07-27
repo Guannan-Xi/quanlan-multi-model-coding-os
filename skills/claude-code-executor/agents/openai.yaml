@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude Code Executor"
+  short_description: "Delegate bounded coding tasks to Claude Code CLI"
+  default_prompt: "Use $claude-code-executor to write a small implementation task for Claude Code CLI, run it non-interactively, and review the diff."

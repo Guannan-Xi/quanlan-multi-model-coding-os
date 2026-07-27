@@ -16,3 +16,14 @@ venv/
 outputs/
 work/
 runs/
+
+# Restored skill-local runtime and dependency artifacts
+**/node_modules/
+**/__pycache__/
+**/.cache/
+**/cache/
+**/logs/
+*.log
+*.bak
+*.tmp
+**/license.ql

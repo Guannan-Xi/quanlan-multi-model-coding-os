@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Concept RDI"
+  short_description: "产品概念到研发输入包的分步工作流"
+  default_prompt: "Use $product-concept-rdi to turn this product concept into a Feishu-ready RDI package."
+policy:
+  allow_implicit_invocation: true
